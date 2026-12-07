@@ -39,4 +39,4 @@ jobs:
         cargo build --release --target=${{ matrix.target }}
     - name: Clippy
       run: |
-        cargo clippy --target=${{ matrix.target }}
+        cargo clippy --all-features --target=${{ matrix.target }}

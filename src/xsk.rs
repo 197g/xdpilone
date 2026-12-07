@@ -335,3 +335,31 @@ impl User {
         self.socket.as_raw_fd()
     }
 }
+
+#[cfg(feature = "std")]
+mod raw_fd {
+    use super::{CompletionQueue, DeviceQueue, FillQueue, RingRx, RingTx, Socket, User};
+    use std::os::fd::{AsRawFd, RawFd};
+
+    macro_rules! impl_as_raw_fd {
+        ($($ty:ty),+ $(,)?) => {
+            $(
+                impl AsRawFd for $ty {
+                    fn as_raw_fd(&self) -> RawFd {
+                        <$ty>::as_raw_fd(self)
+                    }
+                }
+            )+
+        };
+    }
+
+    impl_as_raw_fd!(
+        Socket,
+        User,
+        DeviceQueue,
+        FillQueue,
+        CompletionQueue,
+        RingRx,
+        RingTx
+    );
+}

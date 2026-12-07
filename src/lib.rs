@@ -10,9 +10,14 @@
 //! ring.
 //!
 //! The entrypoint to the library is an instance of [`crate::Umem`].
+//!
+//! Enable the `std` feature to use sockets and queues with APIs that
+//! require `std::os::fd::AsRawFd`.
 #![no_std]
 #![deny(missing_docs)]
 extern crate alloc;
+#[cfg(feature = "std")]
+extern crate std;
 
 /// User-space side of one or multiple XDP sockets.
 mod xsk;
