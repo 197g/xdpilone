@@ -24,7 +24,7 @@ jobs:
             target: x86_64-unknown-linux-gnu
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v7
     - name: Set up Rust
       uses: dtolnay/rust-toolchain@master
       with:
@@ -37,6 +37,9 @@ jobs:
     - name: Build
       run: |
         cargo build --release --target=${{ matrix.target }}
+    - name: Fmt
+      run: |
+        cargo fmt --all -- --check
     - name: Clippy
       run: |
-        cargo clippy --all-features --target=${{ matrix.target }}
+        cargo clippy --all-features --target=${{ matrix.target }} -- -D warnings
