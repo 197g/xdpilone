@@ -66,7 +66,7 @@ impl XskRing {
         };
 
         if mmap == libc::MAP_FAILED {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         assert!(!mmap.is_null());

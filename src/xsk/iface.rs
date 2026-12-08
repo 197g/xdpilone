@@ -35,7 +35,7 @@ impl IfInfo {
         let index = unsafe { libc::if_nametoindex(st.as_ptr()) };
 
         if index == 0 {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         self.ctx.ifindex = index;
@@ -53,7 +53,7 @@ impl IfInfo {
         let err = unsafe { libc::if_indextoname(index, self.ifname.as_mut_ptr()) };
 
         if err.is_null() {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         self.ctx.ifindex = index;
@@ -133,7 +133,7 @@ impl SocketMmapOffsets {
         };
 
         if err != 0 {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         match optlen {
@@ -178,7 +178,7 @@ impl XdpStatistics {
         };
 
         if err != 0 {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())
@@ -205,7 +205,7 @@ impl XdpStatisticsV2 {
         };
 
         if err != 0 {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())

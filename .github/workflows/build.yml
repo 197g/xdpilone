@@ -24,7 +24,7 @@ jobs:
             target: x86_64-unknown-linux-gnu
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v7
     - name: Set up Rust
       uses: dtolnay/rust-toolchain@master
       with:
@@ -37,6 +37,50 @@ jobs:
     - name: Build
       run: |
         cargo build --release --target=${{ matrix.target }}
+    - name: Fmt
+      run: |
+        cargo fmt --all -- --check
     - name: Clippy
       run: |
-        cargo clippy --all-features --target=${{ matrix.target }}
+        cargo clippy --all-features --target=${{ matrix.target }} -- -D warnings
+
+  msrv:
+    name: Extract MSRV
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.extract.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Extract MSRV from Cargo.toml
+        id: extract
+        shell: bash
+        run: |
+          MSRV=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].rust_version')
+          echo "version=$MSRV" >> "$GITHUB_OUTPUT"
+
+  compat:
+    name: Build
+    needs: msrv
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rust-version: ${{ needs.msrv.outputs.version }}
+            target: x86_64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Rust
+      uses: dtolnay/rust-toolchain@master
+      with:
+        toolchain: ${{ matrix.rust-version }}
+        target: ${{ matrix.target }}
+    - uses: swatinem/rust-cache@v2
+      with:
+        key: ${{ matrix.target }}
+        save-if: ${{ github.ref == 'refs/heads/master' }}
+    - name: Build
+      run: |
+        cargo build --release --target=${{ matrix.target }}

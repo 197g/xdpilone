@@ -5,9 +5,9 @@ use alloc::sync::Arc;
 
 use crate::xdp::{SockAddrXdp, XdpDesc, XdpStatistics, XdpStatisticsV2, XdpUmemReg};
 use crate::xsk::{
-    BufIdx, DeviceControl, DeviceQueue, DeviceQueueRegistration, DeviceRings, IfCtx, RingCons,
-    RingProd, RingRx, RingTx, Socket, SocketConfig, SocketFd, SocketMmapOffsets, Umem, UmemChunk,
-    UmemConfig, User, ptr_len,
+    ptr_len, BufIdx, DeviceControl, DeviceQueue, DeviceQueueRegistration, DeviceRings, IfCtx,
+    RingCons, RingProd, RingRx, RingTx, Socket, SocketConfig, SocketFd, SocketMmapOffsets, Umem,
+    UmemChunk, UmemConfig, User,
 };
 use crate::{Errno, LastErrno};
 
@@ -160,7 +160,7 @@ impl Umem {
         };
 
         if err != 0 {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())
@@ -296,7 +296,7 @@ impl Umem {
             )
         } != 0
         {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())
@@ -313,7 +313,7 @@ impl Umem {
             )
         } != 0
         {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         if unsafe {
@@ -326,7 +326,7 @@ impl Umem {
             )
         } != 0
         {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())
@@ -344,7 +344,7 @@ impl Umem {
                 )
             } != 0
             {
-                return Err(LastErrno)?;
+                Err(LastErrno)?;
             }
         }
 
@@ -359,7 +359,7 @@ impl Umem {
                 )
             } != 0
             {
-                return Err(LastErrno)?;
+                Err(LastErrno)?;
             }
         }
 
