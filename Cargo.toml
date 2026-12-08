@@ -1,7 +1,7 @@
 [package]
 # Distribution information.
 name = "xdpilone"
-version = "1.3.0"
+version = "1.4.0"
 
 # User facing information.
 description = "Interaction with Linux XDP sockets and rings. No libbpf/libxpd-sys. Lightweight, high-performance."
@@ -23,7 +23,8 @@ version = "0.2"
 default-features = false
 # For exclusion of multiple devices on the same queue.
 [dependencies.spin]
-version = "0.9"
+# Stuck on MSRV 1.66.
+version = "0.10"
 features = ["rwlock"]
 default-features = false
 

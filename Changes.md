@@ -1,3 +1,14 @@
+## v1.4.0
+
+- Add crate feature `std`. Enabling this implements `std::os::fd::AsRawFd` on
+  all applicable types. (#23)
+- Reminder: we only support `target_os = "linux"`. Compilation on other
+  platforms is incidental. Later versions of this crate where things happen to
+  work elsewhere may enforce this with a compile time assertion or hard runtime
+  errors in relevant constructors. Please submit an issue if you need other
+  configurations so that we can plan out explicit override flags (build time or
+  runtime).
+
 ## v1.3.0
 
 - Add `FillQueue` and `CompletionQueue` types, which each represent one of the
