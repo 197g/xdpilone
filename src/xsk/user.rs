@@ -1,11 +1,11 @@
 use alloc::sync::Arc;
 
-use crate::Socket;
 use crate::xdp::XdpDesc;
 use crate::xsk::{
     BufIdx, CompletionQueue, DeviceQueue, DeviceQueueRegistration, DeviceRings, FillQueue,
     RingCons, RingProd, RingRx, RingTx,
 };
+use crate::Socket;
 
 impl DeviceQueue {
     /// Prepare some buffers for the fill ring.

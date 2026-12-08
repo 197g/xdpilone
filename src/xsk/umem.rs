@@ -5,9 +5,9 @@ use alloc::sync::Arc;
 
 use crate::xdp::{SockAddrXdp, XdpDesc, XdpStatistics, XdpStatisticsV2, XdpUmemReg};
 use crate::xsk::{
-    BufIdx, DeviceControl, DeviceQueue, DeviceQueueRegistration, DeviceRings, IfCtx, RingCons,
-    RingProd, RingRx, RingTx, Socket, SocketConfig, SocketFd, SocketMmapOffsets, Umem, UmemChunk,
-    UmemConfig, User, ptr_len,
+    ptr_len, BufIdx, DeviceControl, DeviceQueue, DeviceQueueRegistration, DeviceRings, IfCtx,
+    RingCons, RingProd, RingRx, RingTx, Socket, SocketConfig, SocketFd, SocketMmapOffsets, Umem,
+    UmemChunk, UmemConfig, User,
 };
 use crate::{Errno, LastErrno};
 
