@@ -336,6 +336,7 @@ impl User {
     }
 }
 
+#[cfg(any(target_family = "unix", target_os = "wasi", target_os = "trusty"))]
 #[cfg(feature = "std")]
 mod raw_fd {
     use super::{CompletionQueue, DeviceQueue, FillQueue, RingRx, RingTx, Socket, User};
@@ -363,3 +364,18 @@ mod raw_fd {
         RingTx
     );
 }
+
+// This assertion is covered by our test suite.
+#[cfg(test)]
+// Really `linux`, part of `target_family = "unix"`, is our only supported target right now.
+#[cfg(all(feature = "std", target_os = "linux"))]
+const _: () = {
+    const fn require_as_raw_fd_impl<T: std::os::fd::AsRawFd>() {}
+    require_as_raw_fd_impl::<Socket>();
+    require_as_raw_fd_impl::<User>();
+    require_as_raw_fd_impl::<DeviceQueue>();
+    require_as_raw_fd_impl::<FillQueue>();
+    require_as_raw_fd_impl::<CompletionQueue>();
+    require_as_raw_fd_impl::<RingRx>();
+    require_as_raw_fd_impl::<RingTx>();
+};
