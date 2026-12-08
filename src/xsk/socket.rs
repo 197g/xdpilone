@@ -36,7 +36,7 @@ impl Socket {
         match err {
             0 => {}
             libc::ENOPROTOOPT => netnscookie = Self::INIT_NS,
-            _ => return Err(LastErrno)?,
+            _ => Err(LastErrno)?,
         }
 
         // Won't reallocate in practice.
@@ -50,8 +50,9 @@ impl SocketFd {
     pub(crate) fn new() -> Result<Self, Errno> {
         let fd = unsafe { libc::socket(libc::AF_XDP, libc::SOCK_RAW, 0) };
         if fd < 0 {
-            return Err(LastErrno)?;
+            Err(LastErrno)?
+        } else {
+            Ok(SocketFd(fd))
         }
-        Ok(SocketFd(fd))
     }
 }

@@ -160,7 +160,7 @@ impl Umem {
         };
 
         if err != 0 {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())
@@ -296,7 +296,7 @@ impl Umem {
             )
         } != 0
         {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())
@@ -313,7 +313,7 @@ impl Umem {
             )
         } != 0
         {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         if unsafe {
@@ -326,7 +326,7 @@ impl Umem {
             )
         } != 0
         {
-            return Err(LastErrno)?;
+            Err(LastErrno)?;
         }
 
         Ok(())
@@ -344,7 +344,7 @@ impl Umem {
                 )
             } != 0
             {
-                return Err(LastErrno)?;
+                Err(LastErrno)?;
             }
         }
 
@@ -359,7 +359,7 @@ impl Umem {
                 )
             } != 0
             {
-                return Err(LastErrno)?;
+                Err(LastErrno)?;
             }
         }
 
